@@ -17,8 +17,6 @@
                 <flux:navbar.item icon="list-bullet" :href="route('tenant.posts.index')" :current="request()->routeIs('tenant.posts.index')" wire:navigate>
                     {{ __('Posts') }}
                 </flux:navbar.item>
-
-                <!-- Users desktop navlink -->
             </flux:navbar>
 
             <flux:spacer />
@@ -67,7 +65,6 @@
                         {{ __('Posts') }}
                     </flux:sidebar.item>
 
-                    <!-- Users mobile navlink -->
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
