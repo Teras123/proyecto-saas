@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Factories;
+namespace Database\Factories\Tenant;
 
 use App\Models\Tenant\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
