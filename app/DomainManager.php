@@ -6,9 +6,9 @@ namespace App;
 
 use App\Models\Central\Domain;
 use App\Models\Central\Tenant;
+use App\Rules\ValidCustomDomain;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
-use App\Rules\ValidCustomDomain;
 
 class DomainManager
 {

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Livewire\Tenant;
 
-use Illuminate\Contracts\View\View;
-use Livewire\Component;
 use App\DomainManager;
 use App\Models\Central\Domain;
 use App\Models\Central\Tenant;
+use Illuminate\Contracts\View\View;
+use Livewire\Component;
 
 class NewDomain extends Component
 {

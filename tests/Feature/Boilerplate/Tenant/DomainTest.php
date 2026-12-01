@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Livewire\Livewire;
-use App\Livewire\Tenant\NewDomain;
-use App\Livewire\Tenant\FallbackDomain;
 use App\Livewire\Tenant\Domains;
+use App\Livewire\Tenant\FallbackDomain;
+use App\Livewire\Tenant\NewDomain;
+use Livewire\Livewire;
 
 test('creating domains via the NewDomain livewire component works', function () {
     $domain = 'foobar.localhost';

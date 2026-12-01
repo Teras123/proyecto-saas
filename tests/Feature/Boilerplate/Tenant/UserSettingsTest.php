@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Models\Tenant\User;
 use App\Exceptions\EmailOccupiedException;
+use App\Models\Tenant\User;
 
 test('owner cannot use a different tenants email', function () {
     $this->createTenant([

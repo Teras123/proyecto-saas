@@ -6,8 +6,8 @@ namespace App\Filament\Central\Resources\Tenants\Schemas\Components;
 
 use App\BillingManager;
 use App\Models\Central\Tenant;
-use Filament\Schemas\Components\View;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\View;
 
 class BillingManagementTab
 {

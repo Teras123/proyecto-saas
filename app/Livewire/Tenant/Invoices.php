@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Livewire\Tenant;
 
-use Livewire\Component;
 use App\BillingManager;
+use Livewire\Component;
 
 class Invoices extends Component
 {

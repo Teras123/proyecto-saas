@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Livewire\Tenant\CreatePost;
 use App\Models\Tenant\Post;
 use App\Models\Tenant\User;
 use Livewire\Livewire;
-use App\Livewire\Tenant\CreatePost;
 
 test('posts can be created', function () {
     auth()->loginUsingId(1);

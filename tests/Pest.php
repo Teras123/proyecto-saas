@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Tests\TestCase;
-use Tests\TenantTestCase;
 use App\Models\Central\Admin;
+use Tests\TenantTestCase;
+use Tests\TestCase;
 
 /*
 |--------------------------------------------------------------------------

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Livewire\Tenant;
 
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
-use Livewire\Attributes\Validate;
 
 class CreatePost extends Component
 {

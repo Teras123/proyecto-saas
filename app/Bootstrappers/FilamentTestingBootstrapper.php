@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Bootstrappers;
 
+use Filament\Facades\Filament;
+use Filament\Panel;
 use Stancl\Tenancy\Contracts\TenancyBootstrapper;
 use Stancl\Tenancy\Contracts\Tenant;
-use Filament\Panel;
-use Filament\Facades\Filament;
 
 /**
  * Sets Filament's current panel to the tenant panel when tenancy is initialized,

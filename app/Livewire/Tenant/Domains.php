@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Livewire\Tenant;
 
+use App\DomainManager;
+use App\Exceptions\PlatformException;
+use App\Models\Central\Domain;
+use App\Models\Central\Tenant;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
-use App\Models\Central\Domain;
-use App\DomainManager;
-use App\Models\Central\Tenant;
-use App\Exceptions\PlatformException;
 use Stancl\Tenancy\Features\UserImpersonation;
 use Stancl\Tenancy\Resolvers\DomainTenantResolver;
 

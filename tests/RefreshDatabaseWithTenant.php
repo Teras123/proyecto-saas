@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use App\Models\Central\Domain;
 use App\Models\Central\Tenant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use App\Models\Central\Domain;
 
 /** @mixin CreatesTenants */
 trait RefreshDatabaseWithTenant

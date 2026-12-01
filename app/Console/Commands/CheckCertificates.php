@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\ForgeManager;
 use App\Models\Central\Domain;
 use Illuminate\Console\Command;
-use App\ForgeManager;
 
 /**
  * Checks the status of SSL certificates for all domains with 'pending' certificate_status.

@@ -11,7 +11,7 @@ test('non-owners cannot access routes with the CheckSubscription middleware if t
     foreach ([
         '/posts',
         '/posts/create',
-        '/posts/' . $post->id
+        '/posts/' . $post->id,
     ] as $path) {
         tenantVisit($path, user: $user)
             ->assertSee('Application subscription expired.');

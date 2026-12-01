@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App;
 
-use App\Models\Central\Tenant;
 use App\Models\Central\Domain;
+use App\Models\Central\Tenant;
 
 /**
  * Platform managers provide API for interacting with the server platform (Ploi, Forge, etc).

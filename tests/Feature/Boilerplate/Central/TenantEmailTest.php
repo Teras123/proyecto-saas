@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Models\Central\Tenant;
 use App\Exceptions\EmailOccupiedException;
+use App\Models\Central\Tenant;
 
 test('updating the admin user email also updates the tenant email', function () {
     $tenant = $this->createTenant([

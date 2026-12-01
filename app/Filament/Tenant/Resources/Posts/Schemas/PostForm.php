@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Filament\Tenant\Resources\Posts\Schemas;
 
+use App\Models\Tenant\User;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
-use Filament\Schemas\Schema;
 use Filament\Forms\Components\TextInput;
-use App\Models\Tenant\User;
 use Filament\Schemas\Components\Grid;
-use Filament\Forms\Components\FileUpload;
+use Filament\Schemas\Schema;
 
 class PostForm
 {

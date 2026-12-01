@@ -7,11 +7,11 @@ namespace App\Filament\Tenant\Resources\Posts\Tables;
 use App\Filament\Tenant\Resources\Users\UserResource;
 use App\Models\Tenant\Post;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Table;
-use Filament\Actions\DeleteAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 
 class PostsTable
 {

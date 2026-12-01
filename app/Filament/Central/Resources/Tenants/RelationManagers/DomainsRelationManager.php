@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 namespace App\Filament\Central\Resources\Tenants\RelationManagers;
 
-use Filament\Actions\CreateAction;
-use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Tables\Table;
-use Filament\Schemas\Schema;
-use Filament\Schemas\Components\View;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\IconColumn;
+use App\DomainManager;
+use App\Models\Central\Domain;
+use App\Rules\ValidCustomDomain;
+use Closure;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
+use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
 use Filament\Forms\Components\TextInput;
-use App\DomainManager;
-use App\Rules\ValidCustomDomain;
-use App\Models\Central\Domain;
-use Closure;
+use Filament\Resources\RelationManagers\RelationManager;
+use Filament\Schemas\Components\View;
+use Filament\Schemas\Schema;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Table;
 
 class DomainsRelationManager extends RelationManager
 {

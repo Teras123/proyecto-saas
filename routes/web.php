@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Central as Controllers;
 use App\Filament\Central\Resources\Tenants\TenantResource;
+use App\Http\Controllers\Central as Controllers;
+use Illuminate\Support\Facades\Route;
 
 foreach (config('tenancy.identification.central_domains') as $domain) {
     Route::domain($domain)->group(function () {

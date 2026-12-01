@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Livewire\Tenant;
 
+use App\DomainManager;
+use App\Models\Central\Tenant;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
 use Livewire\Features\SupportValidation\HandlesValidation;
 use Stancl\Tenancy\Features\UserImpersonation;
 use Stancl\Tenancy\Resolvers\DomainTenantResolver;
-use App\Models\Central\Tenant;
-use App\DomainManager;
 
 class FallbackDomain extends Component
 {

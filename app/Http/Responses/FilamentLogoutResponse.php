@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Responses;
 
-use Illuminate\Http\RedirectResponse;
 use Filament\Auth\Http\Responses\LogoutResponse as BaseLogoutResponse;
+use Illuminate\Http\RedirectResponse;
 
 class FilamentLogoutResponse extends BaseLogoutResponse
 {

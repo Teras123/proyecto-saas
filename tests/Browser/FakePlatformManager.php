@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Browser;
 
-use App\PlatformManager;
 use App\Models\Central\Domain;
 use App\Models\Central\Tenant;
+use App\PlatformManager;
 
 /**
  * Basic platform manager used for testing

@@ -5,28 +5,28 @@ declare(strict_types=1);
 namespace App\Models\Tenant;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Exception;
 use App\Exceptions\EmailOccupiedException;
+use App\Models\Central\Tenant;
+use Exception;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Stancl\Tenancy\Database\Concerns\TenantConnection;
-use Filament\Panel;
-use Filament\Models\Contracts\FilamentUser;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
-use App\Models\Central\Tenant;
+use Stancl\Tenancy\Database\Concerns\TenantConnection;
 
-class User extends Authenticatable implements PasskeyUser, FilamentUser
+class User extends Authenticatable implements FilamentUser, PasskeyUser
 {
-    use TenantConnection;
     use HasFactory;
     use Notifiable;
-    use TwoFactorAuthenticatable;
     use PasskeyAuthenticatable;
+    use TenantConnection;
+    use TwoFactorAuthenticatable;
 
     /**
      * The attributes that are mass assignable.

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Tenant as Controllers;
 use App\Http\Middleware\CheckSubscription;
 use App\Http\Middleware\OwnerOnly;
-use App\Livewire\Tenant\CreatePost;
 use App\Livewire\Tenant\ApplicationInfo;
+use App\Livewire\Tenant\CreatePost;
+use Illuminate\Support\Facades\Route;
 
 Route::middleware([
     'web',

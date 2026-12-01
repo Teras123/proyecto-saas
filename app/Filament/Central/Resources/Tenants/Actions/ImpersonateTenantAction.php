@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Filament\Central\Resources\Tenants\Actions;
 
-use Illuminate\Support\Facades\URL;
 use App\Models\Central\Tenant;
 use Filament\Actions\Action;
+use Illuminate\Support\Facades\URL;
 
 class ImpersonateTenantAction
 {

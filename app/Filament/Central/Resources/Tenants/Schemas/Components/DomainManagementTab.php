@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace App\Filament\Central\Resources\Tenants\Schemas\Components;
 
 use App\Filament\Central\Resources\Tenants\RelationManagers\DomainsRelationManager;
+use Filament\Resources\Pages\EditRecord;
 use Filament\Schemas\Components\Livewire;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\View;
-use Filament\Resources\Pages\EditRecord;
 
 class DomainManagementTab
 {

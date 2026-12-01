@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Filament\Central\Resources\Tenants\Schemas;
 
-use Filament\Schemas\Components\Tabs;
 use Filament\Resources\Pages\EditRecord;
+use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Schema;
 
 class EditTenantForm

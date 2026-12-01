@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests;
 
-use App\Models\Central\Tenant;
 use App\Actions\CreateTenantAction;
+use App\Models\Central\Domain;
+use App\Models\Central\Tenant;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\ParallelTesting;
-use App\Models\Central\Domain;
-use Illuminate\Database\Eloquent\Collection;
 
 trait CreatesTenants
 {

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Central;
 
-use Illuminate\Http\Request;
 use App\Models\Central\Tenant;
+use Illuminate\Http\Request;
 
 class LoginTenantController
 {

@@ -5,19 +5,19 @@ declare(strict_types=1);
 namespace App\Models\Central;
 
 use App\BillingManager;
-use Stancl\Tenancy\Database\Models\Tenant as BaseTenant;
-use Stancl\Tenancy\Database\Concerns\HasDatabase;
-use Stancl\Tenancy\Database\Concerns\HasPending;
-use Laravel\Cashier\Billable;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Stancl\Tenancy\Database\Contracts\TenantWithDatabase;
 use App\Exceptions\EmailOccupiedException;
-use Illuminate\Support\Carbon;
-use App\Models\Tenant\User;
-use Illuminate\Support\Str;
 use App\Exceptions\NoPrimaryDomainException;
-use Stancl\Tenancy\Database\Concerns\HasDomains;
+use App\Models\Tenant\User;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+use Laravel\Cashier\Billable;
+use Stancl\Tenancy\Database\Concerns\HasDatabase;
+use Stancl\Tenancy\Database\Concerns\HasDomains;
+use Stancl\Tenancy\Database\Concerns\HasPending;
+use Stancl\Tenancy\Database\Contracts\TenantWithDatabase;
+use Stancl\Tenancy\Database\Models\Tenant as BaseTenant;
 
 /**
  * @property-read Domain|null $primary_domain
@@ -32,11 +32,11 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  */
 class Tenant extends BaseTenant implements TenantWithDatabase
 {
-    use HasDatabase,
+    use Billable,
+        HasDatabase,
         HasDomains,
-        HasPending,
-        Billable,
-        HasFactory;
+        HasFactory,
+        HasPending;
 
     protected $casts = [
         'trial_ends_at' => 'datetime',

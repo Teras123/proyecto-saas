@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Filament\Central\Resources\Tenants\Pages;
 
-use App\Filament\Central\Resources\Tenants\TenantResource;
 use App\Actions\CreateTenantAction;
+use App\Filament\Central\Resources\Tenants\TenantResource;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Hash;

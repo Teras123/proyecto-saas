@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use App\BillingManager;
+use App\Livewire\Tenant\PaymentMethod;
+use App\Livewire\Tenant\SubscriptionPlan;
 use App\Models\Central\SubscriptionCancelation;
 use Illuminate\Support\Facades\Cache;
 use Laravel\Cashier\Cashier;
 use Laravel\Cashier\Exceptions\IncompletePayment;
 use Livewire\Livewire;
-use App\Livewire\Tenant\PaymentMethod;
-use App\Livewire\Tenant\SubscriptionPlan;
 
 beforeEach(function () {
     config(['cashier.currency' => 'usd']);

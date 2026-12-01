@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Livewire\Tenant;
 
 use App\BillingManager;
-use Livewire\Component;
 use Illuminate\Contracts\View\View;
+use Livewire\Component;
 
 class PaymentMethod extends Component
 {

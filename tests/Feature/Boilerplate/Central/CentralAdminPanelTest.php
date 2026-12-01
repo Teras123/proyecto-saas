@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-use App\Filament\Central\Resources\Tenants\Pages\CreateTenant;
-use App\Filament\Central\Resources\Tenants\Pages\ListTenants;
-use Filament\Actions\Testing\TestAction;
-use App\Filament\Central\Resources\Tenants\TenantResource;
-use Livewire\Livewire;
-use App\Models\Central\Admin;
-use App\Models\Central\Tenant;
-use App\Filament\Central\Resources\Tenants\Pages\EditTenant;
-use Illuminate\Support\Str;
 use App\DomainManager;
-use App\Models\Central\Domain;
+use App\Filament\Central\Resources\Tenants\Pages\CreateTenant;
+use App\Filament\Central\Resources\Tenants\Pages\EditTenant;
+use App\Filament\Central\Resources\Tenants\Pages\ListTenants;
 use App\Filament\Central\Resources\Tenants\RelationManagers\DomainsRelationManager;
+use App\Filament\Central\Resources\Tenants\TenantResource;
+use App\Models\Central\Admin;
+use App\Models\Central\Domain;
+use App\Models\Central\Tenant;
+use Filament\Actions\Testing\TestAction;
+use Illuminate\Support\Str;
+use Livewire\Livewire;
 
 test('admin panel can be accessed by admin users', function () {
     // Guests are redirected to login

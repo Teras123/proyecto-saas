@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\Livewire\Tenant;
 
+use App\BillingManager;
+use App\Models\Central\Tenant;
 use Illuminate\Contracts\View\View;
 use Livewire\Component;
-use App\Models\Central\Tenant;
-use App\BillingManager;
 
 class SubscriptionBanner extends Component
 {

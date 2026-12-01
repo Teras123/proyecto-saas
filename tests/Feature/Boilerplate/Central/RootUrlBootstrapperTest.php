@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Tenant;
 
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 
 test('url bootstrapper changes url with context', function () {
     Route::get('/foo/{bar}', [

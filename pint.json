@@ -1,3 +1,14 @@
 {
-    "preset": "laravel"
+    "preset": "laravel",
+    "exclude": [
+        "config",
+        "public"
+    ],
+    "rules": {
+        "declare_strict_types": true,
+        "braces_position": false,
+        "class_definition": false,
+        "fully_qualified_strict_types": false,
+        "concat_space": false
+    }
 }

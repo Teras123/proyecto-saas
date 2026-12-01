@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Filament\Central\Resources\Tenants\Tables;
 
+use App\Models\Central\Tenant;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Actions\DeleteAction;
 use Filament\Tables\Filters\Filter;
-use App\Models\Central\Tenant;
+use Filament\Tables\Table;
 
 class TenantsTable
 {

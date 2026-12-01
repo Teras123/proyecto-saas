@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Exceptions\PlatformException;
 use App\Models\Central\Domain;
 use App\Models\Central\Tenant;
 use Illuminate\Config\Repository;
-use Illuminate\Support\Facades\Http;
-use App\Exceptions\PlatformException;
 use Illuminate\Http\Client\Response;
+use Illuminate\Support\Facades\Http;
 
 class PloiManager implements PlatformManager
 {

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\Tenant\Post;
-use Illuminate\Database\Seeder;
 use App\Models\Tenant\User;
+use Illuminate\Database\Seeder;
 
 class TenantDatabaseSeeder extends Seeder
 {

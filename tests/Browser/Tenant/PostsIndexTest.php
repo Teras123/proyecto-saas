@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Models\Tenant\User;
 use App\Models\Tenant\Post;
+use App\Models\Tenant\User;
 
 test('post index page lists posts', function () {
     $post = User::factory()->create()->posts()->create([
