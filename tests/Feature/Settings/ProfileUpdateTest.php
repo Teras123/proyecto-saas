@@ -42,9 +42,9 @@ test('email is stored in lowercase so the user can still log in', function () {
 
     expect($user->refresh()->email)->toEqual('test@example.com');
 
-    $this->post(route('logout'));
+    $this->post(route('tenant.logout'));
 
-    $this->post(route('login.store'), [
+    $this->post(route('tenant.login.store'), [
         'email' => 'Test@Example.com',
         'password' => 'password',
     ]);

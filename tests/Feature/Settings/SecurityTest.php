@@ -24,7 +24,7 @@ test('security settings page can be rendered', function () {
 
     $response = $this->actingAs($user)
         ->withSession(['auth.password_confirmed_at' => time()])
-        ->get(route('security.edit'));
+        ->get(route('tenant.security.edit'));
 
     $response->assertOk();
 
@@ -38,9 +38,9 @@ test('security settings page requires password confirmation when enabled', funct
     $user = User::factory()->create();
 
     $response = $this->actingAs($user)
-        ->get(route('security.edit'));
+        ->get(route('tenant.security.edit'));
 
-    $response->assertRedirect(route('password.confirm'));
+    $response->assertRedirect(route('tenant.password.confirm'));
 });
 
 test('security settings page renders without two factor when feature is disabled', function () {
@@ -50,7 +50,7 @@ test('security settings page renders without two factor when feature is disabled
 
     $this->actingAs($user)
         ->withSession(['auth.password_confirmed_at' => time()])
-        ->get(route('security.edit'))
+        ->get(route('tenant.security.edit'))
         ->assertOk()
         ->assertSee('Update password')
         ->assertDontSee('Manage your passkeys for passwordless sign-in')
