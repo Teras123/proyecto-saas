@@ -49,8 +49,8 @@ return [
 
         'file' => [
             'driver' => 'file',
-            'path' => storage_path('framework/cache/data'),
-            'lock_path' => storage_path('framework/cache/locks'),
+            'path' => storage_path('framework/cache/data' . (env('LARAVEL_PARALLEL_TESTING') ? '_' . env('TEST_TOKEN') : '')),
+            'lock_path' => storage_path('framework/cache/locks' . (env('LARAVEL_PARALLEL_TESTING') ? '_' . env('TEST_TOKEN') : '')),
         ],
 
         'storage' => [
