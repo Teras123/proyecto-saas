@@ -42,7 +42,9 @@ trait ProfileValidationRules
         return [
             'required',
             'string',
-            'email',
+            // The owner's email is synced to Stripe, which rejects some
+            // emails that the plain email rule accepts (e.g. john@gmailcom)
+            'email:strict',
             'max:255',
             $userId === null
                 ? Rule::unique(User::class)

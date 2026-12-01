@@ -60,6 +60,7 @@ class TenancyServiceProvider extends ServiceProvider
             Events\TenantUpdated::class => [],
             Events\DeletingTenant::class => [
                 JobPipeline::make([
+                    \App\Jobs\CancelStripeSubscriptions::class,
                     Jobs\DeleteDomains::class,
                     Jobs\RemoveStorageSymlinks::class,
                     Jobs\DeleteTenantStorage::class,
