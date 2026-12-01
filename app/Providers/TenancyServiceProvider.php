@@ -85,24 +85,54 @@ class TenancyServiceProvider extends ServiceProvider
             Events\CreatingPendingTenant::class => [],
             Events\PendingTenantCreated::class => [],
             Events\PullingPendingTenant::class => [],
-            Events\PendingTenantPulled::class => [],
+            Events\PendingTenantPulled::class => [
+                JobPipeline::make([
+                    \App\Jobs\AddDatabaseToPlatform::class,
+                ])->send(function (Events\PendingTenantPulled $event) {
+                    return $event->tenant;
+                })->shouldBeQueued(false),
+            ],
 
             // Domain events
             Events\CreatingDomain::class => [],
-            Events\DomainCreated::class => [],
+            Events\DomainCreated::class => [
+                JobPipeline::make([
+                    \App\Jobs\AddDomainToPlatform::class,
+                ])->send(function (Events\DomainCreated $event) {
+                    return $event->domain;
+                })->shouldBeQueued(false),
+            ],
             Events\SavingDomain::class => [],
             Events\DomainSaved::class => [],
             Events\UpdatingDomain::class => [],
             Events\DomainUpdated::class => [],
             Events\DeletingDomain::class => [],
-            Events\DomainDeleted::class => [],
+            Events\DomainDeleted::class => [
+                JobPipeline::make([
+                    \App\Jobs\RemoveDomainFromPlatform::class,
+                ])->send(function (Events\DomainDeleted $event) {
+                    return $event->domain;
+                })->shouldBeQueued(false),
+            ],
 
             // Database events
-            Events\DatabaseCreated::class => [],
+            Events\DatabaseCreated::class => [
+                JobPipeline::make([
+                    \App\Jobs\AddDatabaseToPlatform::class,
+                ])->send(function (Events\DatabaseCreated $event) {
+                    return $event->tenant;
+                })->shouldBeQueued(false),
+            ],
             Events\DatabaseMigrated::class => [],
             Events\DatabaseSeeded::class => [],
             Events\DatabaseRolledBack::class => [],
-            Events\DatabaseDeleted::class => [],
+            Events\DatabaseDeleted::class => [
+                JobPipeline::make([
+                    \App\Jobs\RemoveDatabaseFromPlatform::class,
+                ])->send(function (Events\DatabaseDeleted $event) {
+                    return $event->tenant;
+                })->shouldBeQueued(false),
+            ],
 
             // Tenancy events
             Events\InitializingTenancy::class => [],

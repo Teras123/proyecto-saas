@@ -35,4 +35,26 @@ return [
         ],
     ],
 
+    'ploi' => [
+        'token' => env('PLOI_TOKEN'),
+        'server' => env('PLOI_SERVER'),
+        'site' => env('PLOI_SITE'),
+        'backup_parameters' => [
+            'backup_configuration' => env('PLOI_BACKUP_CONFIGURATION'), // https://ploi.io/profile/backup-configurations/<backup_configuration_id>/edit
+            'interval' => 0, // 0 means nightly, 10 means every 10 minutes, etc.
+            'path' => '/ploi-backups', // OPTIONAL
+            'keep_backup_amount' => 2, // OPTIONAL
+            // Add other optional parameteres here as needed (https://developers.ploi.io/database/create-database-backup)
+        ],
+    ],
+
+    'forge' => [
+        'token' => env('FORGE_TOKEN'),
+        'server' => env('FORGE_SERVER'),
+        'site' => env('FORGE_SITE'),
+        'organization' => env('FORGE_ORGANIZATION'),
+        'backup_configuration' => env('FORGE_BACKUP_CONFIGURATION'),
+        'central_database_id' => env('FORGE_CENTRAL_DATABASE_ID'), // optional, perf enhancement for DB backups
+    ],
+
 ];

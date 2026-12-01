@@ -6,6 +6,9 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
+use App\PlatformManager;
+use App\PloiManager;
+// use App\ForgeManager;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Validation\Rules\Password;
@@ -17,6 +20,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(PlatformManager::class, PloiManager::class);
+
+        // $this->app->bind(PlatformManager::class, ForgeManager::class);
+
         //
     }
 

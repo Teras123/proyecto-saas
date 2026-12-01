@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Console\Scheduling\Schedule;
 use Stancl\Tenancy\Contracts\TenantCouldNotBeIdentifiedException;
 use Illuminate\Http\Request;
 
@@ -14,6 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         //
+    })
+    ->withSchedule(function (Schedule $schedule) {
+        // Used with Forge
+        // $schedule->command('forge:check-certificates')->everyMinute();
+        // $schedule->command('forge:sync-databases')->everyMinute();
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontReport([
