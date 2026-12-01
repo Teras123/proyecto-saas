@@ -30,7 +30,9 @@
         </form>
 
         @if ($this->showDeleteUser)
-            <livewire:settings.delete-user-form />
+            @if (! auth()->user()->is_owner)
+                <livewire:settings.delete-user-form />
+            @endif
         @endif
     </x-settings.layout>
 </section>
