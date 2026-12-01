@@ -1,7 +1,10 @@
 <?php
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
+declare(strict_types=1);
+
 use Tests\TestCase;
+use Tests\TenantTestCase;
+use App\Models\Central\Admin;
 
 /*
 |--------------------------------------------------------------------------
@@ -10,13 +13,16 @@ use Tests\TestCase;
 |
 | The closure you provide to your test functions is always bound to a specific PHPUnit test
 | case class. By default, that class is "PHPUnit\Framework\TestCase". Of course, you may
-| need to change it using the "pest()" function to bind different classes or traits.
+| need to change it using the "pest()" function to bind a different classes or traits.
 |
 */
 
-pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
-    ->in('Feature');
+uses(TestCase::class)->in('Feature/Boilerplate/Central');
+uses(TestCase::class)->in('Feature/Boilerplate/Admin');
+uses(TenantTestCase::class)->in('Feature/Boilerplate/Tenant');
+uses(TenantTestCase::class)->in('Feature/StarterKit');
+uses(TestCase::class)->in('Browser/Central')->group('browser');
+uses(TenantTestCase::class)->in('Browser/Tenant')->group('browser');
 
 /*
 |--------------------------------------------------------------------------
@@ -44,7 +50,20 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+require __DIR__ . '/Browser/helpers.php';
+
+function createAdmin(): Admin
 {
-    // ..
+    return Admin::create([
+        'name' => $name = str()->random(8),
+        'email' => $name . '@test.com',
+        'password' => $name,
+    ]);
+}
+
+function logInAsAdmin(): Admin
+{
+    auth()->guard('admin')->login($admin = createAdmin());
+
+    return $admin;
 }
