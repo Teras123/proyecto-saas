@@ -196,6 +196,8 @@ return [
         // Bootstrappers\Integrations\ScoutPrefixBootstrapper::class,
 
         // Boilerplate bootstrappers
+        App\Bootstrappers\AuthGuardBootstrapper::class,
+        App\Bootstrappers\FilamentTestingBootstrapper::class,
     ],
 
     /**

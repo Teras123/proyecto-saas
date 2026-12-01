@@ -6,6 +6,8 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
+use App\Http\Responses\FilamentLogoutResponse;
+use Filament\Auth\Http\Responses\Contracts\LogoutResponse as LogoutResponseContract;
 use App\PlatformManager;
 use App\PloiManager;
 // use App\ForgeManager;
@@ -20,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(LogoutResponseContract::class, FilamentLogoutResponse::class);
+
         $this->app->bind(PlatformManager::class, PloiManager::class);
 
         // $this->app->bind(PlatformManager::class, ForgeManager::class);

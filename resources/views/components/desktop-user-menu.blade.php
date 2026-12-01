@@ -26,7 +26,7 @@
                 <flux:menu.item :href="route('tenant.settings.application')" icon="cog-8-tooth" wire:navigate>
                     {{ __('Application') }}
                 </flux:menu.item>
-                <!-- Admin panel navlink -->
+                <flux:menu.item :href="route('filament.tenant_admin.pages.dashboard')" icon="pencil-square">{{ __('Admin panel') }}</flux:menu.item>
             @endif
 
             <flux:menu.separator />

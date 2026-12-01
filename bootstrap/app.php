@@ -14,6 +14,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->redirectGuestsTo(function () {
+            if (auth()->guard() instanceof Illuminate\Auth\SessionGuard && auth()->guard()->name === 'admin') {
+                return route('admin.login');
+            }
+
+            return route(tenant() ? 'tenant.login' : 'central.login');
+        });
+
         //
     })
     ->withSchedule(function (Schedule $schedule) {
