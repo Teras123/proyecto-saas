@@ -6,6 +6,8 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,6 +25,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        RateLimiter::for('create-tenant', function ($request) {
+            if (app()->hasDebugModeEnabled()) {
+                return Limit::none();
+            } else {
+                return [
+                    Limit::perMinutes(5, 1),
+                    Limit::perMinutes(30, 2),
+                    Limit::perHour(3),
+                ];
+            }
+        });
         $this->configureDefaults();
     }
 
