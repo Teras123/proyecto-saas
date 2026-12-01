@@ -1,6 +1,6 @@
 <flux:dropdown position="bottom" align="start">
     <flux:sidebar.profile
-        :name="auth()->user()->name"
+        {{ $attributes->only('name') }}
         :initials="auth()->user()->initials()"
         icon:trailing="chevrons-up-down"
         data-test="sidebar-menu-button"
@@ -19,10 +19,19 @@
         </div>
         <flux:menu.separator />
         <flux:menu.radio.group>
-            <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
+            <flux:menu.item :href="route('tenant.profile.edit')" icon="cog" wire:navigate>
                 {{ __('Settings') }}
             </flux:menu.item>
-            <form method="POST" action="{{ route('logout') }}" class="w-full">
+            @if (auth()->user()->is_owner)
+                <flux:menu.item :href="route('tenant.settings.application')" icon="cog-8-tooth" wire:navigate>
+                    {{ __('Application') }}
+                </flux:menu.item>
+                <!-- Admin panel navlink -->
+            @endif
+
+            <flux:menu.separator />
+
+            <form method="POST" action="{{ route('tenant.logout') }}" class="w-full">
                 @csrf
                 <flux:menu.item
                     as="button"
