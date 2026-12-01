@@ -45,8 +45,8 @@ class TenancyServiceProvider extends ServiceProvider
                 JobPipeline::make([
                     Jobs\CreateDatabase::class,
                     Jobs\MigrateDatabase::class,
-                    // Jobs\SeedDatabase::class,
-                    // Jobs\CreateStorageSymlinks::class,
+                    Jobs\SeedDatabase::class,
+                    Jobs\CreateStorageSymlinks::class,
 
                     // Your own jobs to prepare the tenant.
                     // Provision API keys, create S3 buckets, anything you want!
@@ -61,8 +61,8 @@ class TenancyServiceProvider extends ServiceProvider
             Events\DeletingTenant::class => [
                 JobPipeline::make([
                     Jobs\DeleteDomains::class,
-                    // Jobs\RemoveStorageSymlinks::class,
-                    // Jobs\DeleteTenantStorage::class,
+                    Jobs\RemoveStorageSymlinks::class,
+                    Jobs\DeleteTenantStorage::class,
                 ])->send(function (Events\DeletingTenant $event) {
                     return $event->tenant;
                 })->shouldBeQueued(false),
@@ -159,26 +159,19 @@ class TenancyServiceProvider extends ServiceProvider
      */
     protected function overrideUrlInTenantContext(): void
     {
-        // \Stancl\Tenancy\Bootstrappers\RootUrlBootstrapper::$rootUrlOverride = function (Tenant $tenant, string $originalRootUrl) {
-        //     $tenantDomain = $tenant instanceof \Stancl\Tenancy\Contracts\SingleDomainTenant
-        //         ? $tenant->domain
-        //         : $tenant->domains->first()->domain;
-        //
-        //     if (is_null($tenantDomain)) {
-        //         return $originalRootUrl;
-        //     }
-        //
-        //     $scheme = str($originalRootUrl)->before('://');
-        //
-        //     if (str_contains($tenantDomain, '.')) {
-        //         // Domain identification
-        //         return $scheme . '://' . $tenantDomain . '/';
-        //     } else {
-        //         // Subdomain identification
-        //         $originalDomain = str($originalRootUrl)->after($scheme . '://')->before('/');
-        //         return $scheme . '://' . $tenantDomain . '.' . $originalDomain . '/';
-        //     }
-        // };
+        \Stancl\Tenancy\Bootstrappers\RootUrlBootstrapper::$rootUrlOverride = function (\App\Models\Central\Tenant $tenant, string $originalRootUrl) {
+            $tenantDomain = $tenant->primary_domain;
+            $tenantDomainName = $tenantDomain?->domain;
+            $scheme = str($originalRootUrl)->before('://');
+            $port = parse_url($originalRootUrl, PHP_URL_PORT);
+            $port = $port ? ':' . $port : '';
+
+            if ($tenantDomain?->isSubdomain()) {
+                return $scheme . '://' . $tenantDomainName . '.' . config('tenancy.identification.central_domains')[0] . $port;
+            }
+
+            return $scheme . '://' . $tenantDomainName . $port;
+        };
     }
 
     public function register()
@@ -195,6 +188,27 @@ class TenancyServiceProvider extends ServiceProvider
 
         $this->makeTenancyMiddlewareHighestPriority();
         $this->overrideUrlInTenantContext();
+
+        \Stancl\Tenancy\Bootstrappers\UrlGeneratorBootstrapper::$addTenantParameterToDefaults = false;
+
+        \Stancl\Tenancy\Overrides\TenancyUrlGenerator::$overrides = [
+            'home' => 'tenant.home', // Used in the authentication card logo component
+            'login' => 'tenant.login', // Used in Fortify's Http/Responses/PasswordResetResponse
+            'password.reset' => 'tenant.password.reset', // Used in Laravel's Illuminate/Auth/Notifications/ResetPassword
+            'verification.verify' => 'tenant.verification.verify', // Used in Laravel's Illuminate/Auth/Notifications/VerifyEmail
+            'verification.notice' => 'tenant.verification.notice', // Used in Laravel's Illuminate/Auth/Middleware/EnsureEmailIsVerified
+            'two-factor.login' => 'tenant.two-factor.login', // Used in Fortify's Actions/RedirectIfTwoFactorAuthenticatable
+            'password.confirm' => 'tenant.password.confirm',
+        ];
+
+        \Stancl\Tenancy\Database\TenantDatabaseManagers\SQLiteDatabaseManager::$persistInMemoryConnectionUsing = static fn (\PDO $conn) => register_shutdown_function(static fn () => $conn);
+
+        \Illuminate\Auth\Middleware\RedirectIfAuthenticated::redirectUsing(fn () => route('tenant.dashboard'));
+
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::except([
+            'stripe/*',
+            'ploi/webhook/*',
+        ]);
 
         // // Include soft deleted resources in synced resource queries.
         // ResourceSyncing\Listeners\UpdateOrCreateSyncedResource::$scopeGetModelQuery = function (Builder $query) {

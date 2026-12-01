@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Central\Tenant;
 use Stancl\Tenancy\Middleware;
 use Stancl\Tenancy\Resolvers;
 use Stancl\Tenancy\Bootstrappers;
@@ -28,8 +29,8 @@ return [
      * Configuration for the models used by Tenancy.
      */
     'models' => [
-        'tenant' => Stancl\Tenancy\Database\Models\Tenant::class,
-        'domain' => Stancl\Tenancy\Database\Models\Domain::class,
+        'tenant' => Tenant::class,
+        'domain' => App\Models\Central\Domain::class,
         'impersonation_token' => Stancl\Tenancy\Database\Models\ImpersonationToken::class,
 
         /**
@@ -54,7 +55,7 @@ return [
          * @see \Stancl\Tenancy\UniqueIdentifierGenerators\RandomIntGenerator
          * @see \Stancl\Tenancy\UniqueIdentifierGenerators\RandomStringGenerator
          */
-        'id_generator' => UniqueIdentifierGenerators\UUIDGenerator::class,
+        'id_generator' => UniqueIdentifierGenerators\RandomHexGenerator::class,
     ],
 
     'identification' => [
@@ -72,7 +73,7 @@ return [
          *
          * If you use multiple forms of identification, you can set this to the "main" approach you use.
          */
-        'default_middleware' => Middleware\InitializeTenancyByDomain::class,
+        'default_middleware' => Middleware\InitializeTenancyByDomainOrSubdomain::class,
 
         /**
          * All of the identification middleware used by the package.
@@ -182,25 +183,26 @@ return [
 
         // Configurable bootstrappers
         // Bootstrappers\TenantConfigBootstrapper::class,
-        // Bootstrappers\RootUrlBootstrapper::class,
-        // Bootstrappers\UrlGeneratorBootstrapper::class,
+        Bootstrappers\UrlGeneratorBootstrapper::class,
+        Bootstrappers\RootUrlBootstrapper::class,
         // Bootstrappers\MailConfigBootstrapper::class,
         // Bootstrappers\LogChannelBootstrapper::class,
         // Bootstrappers\BroadcastingConfigBootstrapper::class,
         // Bootstrappers\BroadcastChannelPrefixBootstrapper::class,
 
         // Integration bootstrappers
+        // Bootstrappers\PostgresRLSBootstrapper::class,
         // Bootstrappers\Integrations\FortifyRouteBootstrapper::class,
         // Bootstrappers\Integrations\ScoutPrefixBootstrapper::class,
 
-        // Bootstrappers\PostgresRLSBootstrapper::class,
+        // Boilerplate bootstrappers
     ],
 
     /**
      * Database tenancy config. Used by DatabaseTenancyBootstrapper.
      */
     'database' => [
-        'central_connection' => env('DB_CONNECTION', 'central'),
+        'central_connection' => 'central',
 
         /**
          * Connection used as a "template" for the dynamically created tenant database connection.
@@ -428,7 +430,7 @@ return [
      * understand which ones you want to enable.
      */
     'features' => [
-        // Stancl\Tenancy\Features\UserImpersonation::class,
+        Stancl\Tenancy\Features\UserImpersonation::class,
         // Stancl\Tenancy\Features\TelescopeTags::class,
         // Stancl\Tenancy\Features\CrossDomainRedirect::class,
         // Stancl\Tenancy\Features\ViteBundler::class,
@@ -493,7 +495,7 @@ return [
      * Parameters used by the tenants:seed command.
      */
     'seeder_parameters' => [
-        '--class' => 'Database\Seeders\DatabaseSeeder', // root seeder class
-        // '--force' => true, // This needs to be true to seed tenant databases in production
+        '--class' => 'TenantDatabaseSeeder',
+        '--force' => true,
     ],
 ];
