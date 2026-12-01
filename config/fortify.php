@@ -101,7 +101,7 @@ return [
     |
     */
 
-    'middleware' => ['web'],
+    'middleware' => ['web', \Stancl\Tenancy\Middleware\InitializeTenancyByDomainOrSubdomain::class, \Stancl\Tenancy\Middleware\PreventAccessFromUnwantedDomains::class, \Stancl\Tenancy\Middleware\ScopeSessions::class],
 
     /*
     |--------------------------------------------------------------------------
