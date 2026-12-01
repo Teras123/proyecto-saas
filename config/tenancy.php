@@ -197,6 +197,7 @@ return [
 
         // Boilerplate bootstrappers
         App\Bootstrappers\AuthGuardBootstrapper::class,
+        App\Bootstrappers\PasskeysBootstrapper::class,
         App\Bootstrappers\FilamentTestingBootstrapper::class,
     ],
 
