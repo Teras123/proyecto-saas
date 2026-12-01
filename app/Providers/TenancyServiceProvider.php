@@ -188,6 +188,8 @@ class TenancyServiceProvider extends ServiceProvider
 
     public function boot()
     {
+        \Laravel\Cashier\Cashier::useCustomerModel(\App\Models\Central\Tenant::class);
+
         $this->bootEvents();
         $this->mapRoutes();
 
