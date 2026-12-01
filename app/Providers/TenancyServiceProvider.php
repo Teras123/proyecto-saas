@@ -218,10 +218,25 @@ class TenancyServiceProvider extends ServiceProvider
         //     }
         // };
 
-        // // To make Livewire v3 work with Tenancy, make the update route universal.
-        // Livewire::setUpdateRoute(function ($handle) {
-        //     return Route::post('/livewire/update', $handle)->middleware(['web', 'universal', \Stancl\Tenancy\Tenancy::defaultMiddleware()]);
-        // });
+        // Livewire tenancy integration
+        \Livewire\Livewire::setUpdateRoute(function ($handle) {
+            return \Illuminate\Support\Facades\Route::post('/livewire/update', $handle)
+                ->middleware(
+                    'web',
+                    'universal',
+                    \Stancl\Tenancy\Middleware\InitializeTenancyByDomainOrSubdomain::class,
+                    \Stancl\Tenancy\Middleware\PreventAccessFromUnwantedDomains::class,
+                    \Stancl\Tenancy\Middleware\ScopeSessions::class,
+                );
+        });
+
+        \Livewire\Features\SupportFileUploads\FilePreviewController::$middleware = [
+            'web',
+            'universal',
+            \Stancl\Tenancy\Middleware\InitializeTenancyByDomainOrSubdomain::class,
+            \Stancl\Tenancy\Middleware\PreventAccessFromUnwantedDomains::class,
+            \Stancl\Tenancy\Middleware\ScopeSessions::class,
+        ];
     }
 
     protected function bootEvents()
