@@ -1,7 +1,7 @@
 <?php
 
 use App\Livewire\Settings\Profile;
-use App\Models\User;
+use App\Models\Tenant\User;
 use Livewire\Livewire;
 
 test('profile page is displayed', function () {
