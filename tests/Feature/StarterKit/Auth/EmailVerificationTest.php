@@ -29,7 +29,7 @@ test('unverified users are redirected to the email verification prompt', functio
 test('email can be verified', function () {
     $user = User::factory()->unverified()->create();
 
-    Event::fake();
+    Event::fake(Verified::class);
 
     $verificationUrl = URL::temporarySignedRoute(
         'tenant.verification.verify',
@@ -64,7 +64,7 @@ test('already verified user visiting verification link is redirected without fir
         'email_verified_at' => now(),
     ]);
 
-    Event::fake();
+    Event::fake(Verified::class);
 
     $verificationUrl = URL::temporarySignedRoute(
         'tenant.verification.verify',
