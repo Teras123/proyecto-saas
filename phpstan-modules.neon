@@ -7,10 +7,10 @@ includes:
 parameters:
     level: max
     paths:
-        - app/Actions/Tenant/Pharmacy
-        - app/Enums/Tenant/Pharmacy
-        - app/Exceptions/Tenant/Pharmacy
-        - app/Filament/Tenant/Resources/Pharmacy
-        - app/Models/Tenant/Pharmacy
-        - database/factories/Tenant/Pharmacy
+        # P1 foundations
+        - app/Auth
+        - app/Enums/Tenant
+        - app/Support
         - database/migrations/tenant
+        # Next steps add: app/Actions/Tenant/{Inventory,Cash,Sales}, app/Models/Tenant/{Inventory,Cash,Sales},
+        # app/Livewire/Tenant/Pos, database/factories/Tenant/{Inventory,Cash,Sales}

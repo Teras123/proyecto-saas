@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Tenant;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\Tenant\UserRole;
 use App\Exceptions\EmailOccupiedException;
 use App\Models\Central\Tenant;
 use Exception;
@@ -20,6 +21,9 @@ use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Stancl\Tenancy\Database\Concerns\TenantConnection;
 
+/**
+ * @property UserRole $role Not mass assignable: assign it explicitly (owner-only operation).
+ */
 class User extends Authenticatable implements FilamentUser, PasskeyUser
 {
     use HasFactory;
@@ -37,6 +41,15 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
         'name',
         'email',
         'password',
+    ];
+
+    /**
+     * Matches the column default so that freshly created models report the right role.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'role' => 'cashier',
     ];
 
     /**
@@ -84,14 +97,24 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
     /**
      * Get the attributes that should be cast.
      *
-     * @return list<string>
+     * @return array<string, string>
      */
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => UserRole::class,
         ];
+    }
+
+    /**
+     * Whether the user has the given role. The owner's abilities come from Gate::before,
+     * not from this method (see App\Auth\TenantGates).
+     */
+    public function hasRole(UserRole $role): bool
+    {
+        return $this->role === $role;
     }
 
     public function posts(): HasMany

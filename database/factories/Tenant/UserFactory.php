@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories\Tenant;
 
+use App\Enums\Tenant\UserRole;
 use App\Models\Tenant\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -35,7 +36,18 @@ class UserFactory extends Factory
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
+            'role' => UserRole::Cashier,
         ];
+    }
+
+    public function supervisor(): static
+    {
+        return $this->state(fn (): array => ['role' => UserRole::Supervisor]);
+    }
+
+    public function cashier(): static
+    {
+        return $this->state(fn (): array => ['role' => UserRole::Cashier]);
     }
 
     /**

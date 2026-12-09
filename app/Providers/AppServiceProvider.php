@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Auth\TenantGates;
 use App\Http\Responses\FilamentLogoutResponse;
 use App\PlatformManager;
 use App\PloiManager;
@@ -50,6 +51,8 @@ class AppServiceProvider extends ServiceProvider
             }
         });
         $this->configureDefaults();
+
+        TenantGates::register();
     }
 
     /**

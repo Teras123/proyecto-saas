@@ -889,12 +889,6 @@ parameters:
 			path: app/Models/Tenant/User.php
 
 		-
-			message: '#^Method App\\Models\\Tenant\\User\:\:casts\(\) should return list\<string\> but returns array\{email_verified_at\: ''datetime'', password\: ''hashed''\}\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Models/Tenant/User.php
-
-		-
 			message: '#^Method App\\Models\\Tenant\\User\:\:getIsOwnerAttribute\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
@@ -909,12 +903,6 @@ parameters:
 		-
 			message: '#^Property ''is_owner'' does not exist in model\.$#'
 			identifier: rules.modelAppends
-			count: 1
-			path: app/Models/Tenant/User.php
-
-		-
-			message: '#^Return type \(list\<string\>\) of method App\\Models\\Tenant\\User\:\:casts\(\) should be compatible with return type \(array\<string, string\|Stringable\>\) of method Illuminate\\Database\\Eloquent\\Model\:\:casts\(\)$#'
-			identifier: method.childReturnType
 			count: 1
 			path: app/Models/Tenant/User.php
 
