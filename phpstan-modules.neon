@@ -1,0 +1,16 @@
+# Strict analysis for the tenant business modules (no baseline, level max).
+# Add each new module's directories here. The rest of the app is covered by phpstan.neon (level 7 + baseline).
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/nesbot/carbon/extension.neon
+
+parameters:
+    level: max
+    paths:
+        - app/Actions/Tenant/Pharmacy
+        - app/Enums/Tenant/Pharmacy
+        - app/Exceptions/Tenant/Pharmacy
+        - app/Filament/Tenant/Resources/Pharmacy
+        - app/Models/Tenant/Pharmacy
+        - database/factories/Tenant/Pharmacy
+        - database/migrations/tenant

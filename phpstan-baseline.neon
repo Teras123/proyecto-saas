@@ -1,0 +1,973 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method Stancl\\Tenancy\\Contracts\\Domain\:\:makePrimary\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Actions/CreateTenantAction.php
+
+		-
+			message: '#^Call to an undefined method Stancl\\Tenancy\\Contracts\\Tenant\:\:getAdmin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Actions/CreateTenantAction.php
+
+		-
+			message: '#^Method App\\Actions\\CreateTenantAction\:\:__invoke\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Actions/CreateTenantAction.php
+
+		-
+			message: '#^Access to an undefined property Laravel\\Cashier\\Invoice\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/BillingManager.php
+
+		-
+			message: '#^Access to an undefined property Laravel\\Cashier\\Invoice\:\:\$number\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Access to an undefined property Laravel\\Cashier\\Payment\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Call to an undefined method Laravel\\Cashier\\PaymentMethod\|Stripe\\BankAccount\|Stripe\\Card\:\:asStripePaymentMethod\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:billingAddressValidationRules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:creditBalanceValidationRules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:formatDate\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:formatInvoices\(\) has parameter \$invoices with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:formatInvoices\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:getCreditBalanceProps\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:getCreditCardInfo\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:getPaymentMethodProps\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:getSubscriptionBannerProps\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:getSubscriptionPlanProps\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:getUpcomingPaymentProps\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:tenantInvoices\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Method App\\BillingManager\:\:updateAddress\(\) has parameter \$address with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Only iterables can be unpacked, array\|string given\.$#'
+			identifier: arrayUnpacking.nonIterable
+			count: 1
+			path: app/BillingManager.php
+
+		-
+			message: '#^Property App\\Bootstrappers\\AuthGuardBootstrapper\:\:\$centralGuard type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Bootstrappers/AuthGuardBootstrapper.php
+
+		-
+			message: '#^Property App\\Bootstrappers\\PasskeysBootstrapper\:\:\$original type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Bootstrappers/PasskeysBootstrapper.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\CreateAdmin\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Console/Commands/CreateAdmin.php
+
+		-
+			message: '#^Cannot call method update\(\) on Stancl\\Tenancy\\Contracts\\Tenant\|stdClass\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Console/Commands/SyncForgeDatabases.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int\|string,Illuminate\\Database\\Eloquent\\Model&Stancl\\Tenancy\\Contracts\\Tenant\>\:\:filter\(\) expects \(callable\(Illuminate\\Database\\Eloquent\\Model&Stancl\\Tenancy\\Contracts\\Tenant, int\|string\)\: bool\)\|\(callable\(stdClass, int\)\: bool\)\|null, Closure\(App\\Models\\Central\\Tenant\)\: bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SyncForgeDatabases.php
+
+		-
+			message: '#^Method App\\DomainManager\:\:createDomain\(\) should return App\\Models\\Central\\Domain but returns Stancl\\Tenancy\\Contracts\\Domain\.$#'
+			identifier: return.type
+			count: 1
+			path: app/DomainManager.php
+
+		-
+			message: '#^Method App\\DomainManager\:\:delete\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/DomainManager.php
+
+		-
+			message: '#^Method App\\DomainManager\:\:domainValidationRules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/DomainManager.php
+
+		-
+			message: '#^Method App\\DomainManager\:\:fallbackValidationRules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/DomainManager.php
+
+		-
+			message: '#^Method App\\DomainManager\:\:getDomains\(\) return type with generic class Illuminate\\Support\\Collection does not specify its types\: TKey, TValue$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/DomainManager.php
+
+		-
+			message: '#^Method App\\DomainManager\:\:makePrimary\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/DomainManager.php
+
+		-
+			message: '#^Method App\\DomainManager\:\:storeFallback\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/DomainManager.php
+
+		-
+			message: '#^Method App\\Exceptions\\PlatformException\:\:context\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Exceptions/PlatformException.php
+
+		-
+			message: '#^Method App\\Filament\\Central\\Resources\\Tenants\\Pages\\CreateTenant\:\:getFormValidationMessages\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/Pages/CreateTenant.php
+
+		-
+			message: '#^Method App\\Filament\\Central\\Resources\\Tenants\\Pages\\CreateTenant\:\:getFormValidationRules\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/Pages/CreateTenant.php
+
+		-
+			message: '#^Cannot call method asStripeCustomer\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/Pages/EditTenant.php
+
+		-
+			message: '#^Cannot call method pending\(\) on array\<string, mixed\>\|Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/Pages/EditTenant.php
+
+		-
+			message: '#^Parameter \#1 \$tenant of static method App\\BillingManager\:\:tenantCanUseStripe\(\) expects App\\Models\\Central\\Tenant, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/Pages/EditTenant.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$fallback_domain\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Filament/Central/Resources/Tenants/RelationManagers/DomainsRelationManager.php
+
+		-
+			message: '#^Parameter \#1 \$tenant of class App\\Rules\\ValidCustomDomain constructor expects App\\Models\\Central\\Tenant, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/RelationManagers/DomainsRelationManager.php
+
+		-
+			message: '#^Parameter \#2 \$tenant of static method App\\DomainManager\:\:createDomain\(\) expects App\\Models\\Central\\Tenant, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/RelationManagers/DomainsRelationManager.php
+
+		-
+			message: '#^Parameter \#2 \$tenant of static method App\\DomainManager\:\:storeFallback\(\) expects App\\Models\\Central\\Tenant, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/RelationManagers/DomainsRelationManager.php
+
+		-
+			message: '#^Method App\\Filament\\Central\\Resources\\Tenants\\Schemas\\Components\\BillingManagementTab\:\:schema\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/Schemas/Components/BillingManagementTab.php
+
+		-
+			message: '#^Anonymous function should return string but returns array\|string\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/Schemas/Components/CreditBalanceSection.php
+
+		-
+			message: '#^Offset ''currency'' might not exist on array\|string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/Schemas/Components/CreditBalanceSection.php
+
+		-
+			message: '#^Method App\\Filament\\Central\\Resources\\Tenants\\Schemas\\Components\\DomainManagementTab\:\:schema\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/Schemas/Components/DomainManagementTab.php
+
+		-
+			message: '#^Method App\\Filament\\Central\\Resources\\Tenants\\Schemas\\Components\\TenantInfoTab\:\:schema\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/Schemas/Components/TenantInfoTab.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:withPending\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Filament/Central/Resources/Tenants/TenantResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Central\\Tenant\:\:\$forge_database_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/ForgeManager.php
+
+		-
+			message: '#^Method App\\ForgeManager\:\:databasesAcknowledged\(\) has parameter \$databases with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/ForgeManager.php
+
+		-
+			message: '#^Method App\\ForgeManager\:\:databasesAcknowledged\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/ForgeManager.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between null and null will always evaluate to true\.$#'
+			identifier: identical.alwaysTrue
+			count: 1
+			path: app/ForgeManager.php
+
+		-
+			message: '#^Unable to resolve the template type TKey in call to function collect$#'
+			identifier: argument.templateType
+			count: 2
+			path: app/ForgeManager.php
+
+		-
+			message: '#^Unable to resolve the template type TValue in call to function collect$#'
+			identifier: argument.templateType
+			count: 2
+			path: app/ForgeManager.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Central\\Admin\\AuthController\:\:login\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Central/Admin/AuthController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Central\\Admin\\AuthController\:\:logout\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Central/Admin/AuthController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Central\\Admin\\AuthController\:\:returnFromImpersonation\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Central/Admin/AuthController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Central\\Admin\\AuthController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Central/Admin/AuthController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Central\\LoginTenantController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Central/LoginTenantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Central\\LoginTenantController\:\:submit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Central/LoginTenantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Central\\RegisterTenantController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Central/RegisterTenantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Central\\RegisterTenantController\:\:submit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Central/RegisterTenantController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\BillingController\:\:downloadInvoice\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Tenant/BillingController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\BillingController\:\:downloadInvoice\(\) has parameter \$id with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Tenant/BillingController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\BillingController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Tenant/BillingController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\ImpersonationController\:\:dismissBanner\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Tenant/ImpersonationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\ImpersonationController\:\:impersonate\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Tenant/ImpersonationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\ImpersonationController\:\:impersonate\(\) has parameter \$token with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Http/Controllers/Tenant/ImpersonationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\ImpersonationController\:\:stopImpersonating\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Tenant/ImpersonationController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\PloiWebhookController\:\:certificateIssued\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Tenant/PloiWebhookController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\PloiWebhookController\:\:certificateRevoked\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Tenant/PloiWebhookController.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:isOwner\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Http/Controllers/Tenant/PostController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\PostController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Tenant/PostController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\PostController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Tenant/PostController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Tenant\\PostController\:\:show\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Tenant/PostController.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:isOwner\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Middleware/CheckSubscription.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\CheckSubscription\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Middleware/CheckSubscription.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:isOwner\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Middleware/OwnerOnly.php
+
+		-
+			message: '#^Method App\\Http\\Responses\\FilamentLogoutResponse\:\:toResponse\(\) should return Illuminate\\Http\\RedirectResponse but returns Illuminate\\Http\\RedirectResponse\|Livewire\\Features\\SupportRedirects\\Redirector\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Responses/FilamentLogoutResponse.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:markAsCanceled\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Jobs/CancelStripeSubscriptions.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:\$two_factor_confirmed_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Settings/Security.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:\$two_factor_secret\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Settings/Security.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:hasEnabledTwoFactorAuthentication\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: app/Livewire/Settings/Security.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:passkeys\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: app/Livewire/Settings/Security.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:twoFactorQrCodeSvg\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/Settings/Security.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:\$two_factor_recovery_codes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Settings/TwoFactor/RecoveryCodes.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:hasEnabledTwoFactorAuthentication\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/Settings/TwoFactor/RecoveryCodes.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\ApplicationInfo\:\:\$company has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/ApplicationInfo.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\BillingAddress\:\:\$city has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/BillingAddress.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\BillingAddress\:\:\$country has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/BillingAddress.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\BillingAddress\:\:\$line1 has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/BillingAddress.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\BillingAddress\:\:\$line2 has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/BillingAddress.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\BillingAddress\:\:\$postal_code has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/BillingAddress.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\BillingAddress\:\:\$state has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/BillingAddress.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type Stripe\\Customer\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Livewire/Tenant/BillingAddress.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Central\\Admin\|App\\Models\\Tenant\\User\:\:posts\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Livewire/Tenant/CreatePost.php
+
+		-
+			message: '#^Method App\\Livewire\\Tenant\\CreatePost\:\:render\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Livewire/Tenant/CreatePost.php
+
+		-
+			message: '#^Method App\\Livewire\\Tenant\\CreatePost\:\:save\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Livewire/Tenant/CreatePost.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\CreatePost\:\:\$body has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/CreatePost.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\CreatePost\:\:\$image has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/CreatePost.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\CreatePost\:\:\$title has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/CreatePost.php
+
+		-
+			message: '#^Method App\\Livewire\\Tenant\\Domains\:\:delete\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Livewire/Tenant/Domains.php
+
+		-
+			message: '#^Parameter \#1 \$model of method Illuminate\\Database\\Eloquent\\Model\:\:is\(\) expects Illuminate\\Database\\Eloquent\\Model\|null, Stancl\\Tenancy\\Contracts\\Domain\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Tenant/Domains.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\Domains\:\:\$listeners has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/Domains.php
+
+		-
+			message: '#^Method App\\Livewire\\Tenant\\FallbackDomain\:\:save\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Livewire/Tenant/FallbackDomain.php
+
+		-
+			message: '#^Parameter \#1 \$model of method Illuminate\\Database\\Eloquent\\Model\:\:is\(\) expects Illuminate\\Database\\Eloquent\\Model\|null, Stancl\\Tenancy\\Contracts\\Domain\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Tenant/FallbackDomain.php
+
+		-
+			message: '#^Parameter \#1 \$user_id of method App\\Models\\Central\\Tenant\:\:impersonationUrl\(\) expects int, int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Livewire/Tenant/FallbackDomain.php
+
+		-
+			message: '#^Method App\\Livewire\\Tenant\\Invoices\:\:render\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Livewire/Tenant/Invoices.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\Invoices\:\:\$listeners has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/Invoices.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\NewDomain\:\:\$domain has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/NewDomain.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\NewDomain\:\:\$listeners has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/NewDomain.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\SubscriptionBanner\:\:\$listeners has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/SubscriptionBanner.php
+
+		-
+			message: '#^Access to an undefined property Laravel\\Cashier\\Payment\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Livewire/Tenant/SubscriptionPlan.php
+
+		-
+			message: '#^Method App\\Livewire\\Tenant\\SubscriptionPlan\:\:changePlan\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Livewire/Tenant/SubscriptionPlan.php
+
+		-
+			message: '#^Method App\\Livewire\\Tenant\\SubscriptionPlan\:\:updatePlan\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Livewire/Tenant/SubscriptionPlan.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\SubscriptionPlan\:\:\$cancelModalOpen has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/SubscriptionPlan.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\SubscriptionPlan\:\:\$cancelationReason has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/SubscriptionPlan.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\SubscriptionPlan\:\:\$otherReason has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/SubscriptionPlan.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\SubscriptionPlan\:\:\$plan has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/SubscriptionPlan.php
+
+		-
+			message: '#^Method App\\Livewire\\Tenant\\UpcomingPayment\:\:render\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Livewire/Tenant/UpcomingPayment.php
+
+		-
+			message: '#^Property App\\Livewire\\Tenant\\UpcomingPayment\:\:\$listeners has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Livewire/Tenant/UpcomingPayment.php
+
+		-
+			message: '#^Class App\\Models\\Central\\Admin uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Central/Admin.php
+
+		-
+			message: '#^Method App\\Models\\Central\\Admin\:\:casts\(\) should return list\<string\> but returns array\{email_verified_at\: ''datetime'', password\: ''hashed''\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Central/Admin.php
+
+		-
+			message: '#^Return type \(list\<string\>\) of method App\\Models\\Central\\Admin\:\:casts\(\) should be compatible with return type \(array\<string, string\|Stringable\>\) of method Illuminate\\Database\\Eloquent\\Model\:\:casts\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: app/Models/Central/Admin.php
+
+		-
+			message: '#^Class App\\Models\\Central\\Domain uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Central/Domain.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\BelongsTo\<App\\Models\\Central\\Tenant, \$this\(App\\Models\\Central\\SubscriptionCancelation\)\>\:\:withPending\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Central/SubscriptionCancelation.php
+
+		-
+			message: '#^Method App\\Models\\Central\\SubscriptionCancelation\:\:tenant\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Central/SubscriptionCancelation.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$token\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Access to an undefined property Stancl\\Tenancy\\Contracts\\Tenant\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Database\\Eloquent\\Builder\|Illuminate\\Database\\Eloquent\\Model\:\:withPending\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Call to an undefined method Stancl\\Tenancy\\Contracts\\Tenant\:\:getAdmin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Class App\\Models\\Central\\Tenant uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Method App\\Models\\Central\\Tenant\:\:fallback_domain\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasOne does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Method App\\Models\\Central\\Tenant\:\:getCreditBalance\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Method App\\Models\\Central\\Tenant\:\:getCustomColumns\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Method App\\Models\\Central\\Tenant\:\:getPendingAttributes\(\) has parameter \$attributes with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Method App\\Models\\Central\\Tenant\:\:getPendingAttributes\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Method App\\Models\\Central\\Tenant\:\:impersonationUrl\(\) has parameter \$queryParameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Method App\\Models\\Central\\Tenant\:\:primary_domain\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasOne does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Method App\\Models\\Central\\Tenant\:\:route\(\) has parameter \$parameters with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Method App\\Models\\Central\\Tenant\:\:route\(\) has parameter \$route with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Parameter \#2 \$userId of method Stancl\\Tenancy\\Tenancy\:\:impersonate\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>currency" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>ending_balance" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Models/Central/Tenant.php
+
+		-
+			message: '#^Class App\\Models\\Tenant\\Post uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Tenant/Post.php
+
+		-
+			message: '#^Method App\\Models\\Tenant\\Post\:\:author\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Tenant/Post.php
+
+		-
+			message: '#^Class App\\Models\\Tenant\\User uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Tenant/User.php
+
+		-
+			message: '#^Method App\\Models\\Tenant\\User\:\:casts\(\) should return list\<string\> but returns array\{email_verified_at\: ''datetime'', password\: ''hashed''\}\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Tenant/User.php
+
+		-
+			message: '#^Method App\\Models\\Tenant\\User\:\:getIsOwnerAttribute\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Models/Tenant/User.php
+
+		-
+			message: '#^Method App\\Models\\Tenant\\User\:\:posts\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			identifier: missingType.generics
+			count: 1
+			path: app/Models/Tenant/User.php
+
+		-
+			message: '#^Property ''is_owner'' does not exist in model\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: app/Models/Tenant/User.php
+
+		-
+			message: '#^Return type \(list\<string\>\) of method App\\Models\\Tenant\\User\:\:casts\(\) should be compatible with return type \(array\<string, string\|Stringable\>\) of method Illuminate\\Database\\Eloquent\\Model\:\:casts\(\)$#'
+			identifier: method.childReturnType
+			count: 1
+			path: app/Models/Tenant/User.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Central\\Tenant\:\:\$ploi_database_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/PloiManager.php
+
+		-
+			message: '#^Cannot access offset ''Illuminate\\\\Contracts\\\\Http\\\\Kernel'' on Illuminate\\Contracts\\Foundation\\Application\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: app/Providers/TenancyServiceProvider.php
+
+		-
+			message: '#^Method App\\Providers\\TenancyServiceProvider\:\:boot\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Providers/TenancyServiceProvider.php
+
+		-
+			message: '#^Method App\\Providers\\TenancyServiceProvider\:\:bootEvents\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Providers/TenancyServiceProvider.php
+
+		-
+			message: '#^Method App\\Providers\\TenancyServiceProvider\:\:events\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Providers/TenancyServiceProvider.php
+
+		-
+			message: '#^Method App\\Providers\\TenancyServiceProvider\:\:makeTenancyMiddlewareHighestPriority\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Providers/TenancyServiceProvider.php
+
+		-
+			message: '#^Method App\\Providers\\TenancyServiceProvider\:\:mapRoutes\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Providers/TenancyServiceProvider.php
+
+		-
+			message: '#^Offset bool\|string might not exist on array\{sqlite\: array\{driver\: ''sqlite'', url\: bool\|string\|null, database\: bool\|string, prefix\: '''', foreign_key_constraints\: bool\|string, busy_timeout\: null, journal_mode\: null, synchronous\: null, \.\.\.\}, mysql\: array\{driver\: ''mysql'', url\: bool\|string\|null, host\: bool\|string, port\: bool\|string, database\: bool\|string, username\: bool\|string, password\: bool\|string, unix_socket\: bool\|string, \.\.\.\}, mariadb\: array\{driver\: ''mariadb'', url\: bool\|string\|null, host\: bool\|string, port\: bool\|string, database\: bool\|string, username\: bool\|string, password\: bool\|string, unix_socket\: bool\|string, \.\.\.\}, pgsql\: array\{driver\: ''pgsql'', url\: bool\|string\|null, host\: bool\|string, port\: bool\|string, database\: bool\|string, username\: bool\|string, password\: bool\|string, charset\: bool\|string, \.\.\.\}, sqlsrv\: array\{driver\: ''sqlsrv'', url\: bool\|string\|null, host\: bool\|string, port\: bool\|string, database\: bool\|string, username\: bool\|string, password\: bool\|string, charset\: bool\|string, \.\.\.\}\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: config/database.php
+
+		-
+			message: '#^Parameter \#1 \$string of function str expects string\|null, bool\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: config/tenancy.php

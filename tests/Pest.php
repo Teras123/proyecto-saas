@@ -21,6 +21,7 @@ uses(TestCase::class)->in('Feature/Boilerplate/Central');
 uses(TestCase::class)->in('Feature/Boilerplate/Admin');
 uses(TenantTestCase::class)->in('Feature/Boilerplate/Tenant');
 uses(TenantTestCase::class)->in('Feature/StarterKit');
+uses(TenantTestCase::class)->in('Feature/Tenant');
 uses(TestCase::class)->in('Browser/Central')->group('browser');
 uses(TenantTestCase::class)->in('Browser/Tenant')->group('browser');
 

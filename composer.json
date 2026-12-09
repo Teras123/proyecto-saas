@@ -70,7 +70,8 @@
             "@test"
         ],
         "types:check": [
-            "phpstan analyse"
+            "phpstan analyse",
+            "phpstan analyse -c phpstan-modules.neon"
         ],
         "test": [
             "@php artisan config:clear --ansi",
